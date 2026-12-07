@@ -1,0 +1,59 @@
+/* Porovnanie motorov – rovnaký priemyselný štýl ako zvyšok aplikácie (premenné z .lp) */
+.mc { min-height: 100vh; padding: 56px 0 72px; } /* 56 px = výška pevnej navigácie (Navbar.css) */
+
+.mc .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.mc-main { max-width: 1280px; margin: 0 auto; padding: 40px 16px 0; }
+.mc-head h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white); }
+.mc-head h1 span { color: var(--accent); }
+.mc-head p { margin-top: 12px; color: var(--muted); }
+
+/* výber motorov: karty s miestom na obrázok */
+.mc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
+.mc-card { position: relative; display: flex; flex-direction: column; padding: 0; border: 0; text-align: left; cursor: pointer; background: var(--cell); transition: background 0.15s; }
+.mc-card:hover { background: var(--cell-hi); }
+.mc-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; }
+.mc-card__img { position: relative; display: block; aspect-ratio: 4 / 3; background: #0b0b0c; border-bottom: 1px solid var(--line); overflow: hidden; }
+.mc-card__img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+.mc-ph { position: absolute; inset: 0; background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), #232327 calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), #232327 calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.mc-ph::after { content: 'FOTO'; position: absolute; left: 8px; bottom: 6px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; color: #3c3c42; }
+.mc-card__txt { display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 14px; }
+.mc-card__type { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.mc-card__name { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.mc-card__meta { font-family: var(--font-mono); font-size: 0.74rem; color: #5c5c64; }
+.mc-card__tick { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid #55555c; background: rgba(10, 10, 11, 0.8); font-size: 0.8rem; font-weight: 700; color: #0a0a0b; }
+.mc-card.is-on { background: #1c1c1f; box-shadow: inset 0 3px 0 var(--accent); }
+.mc-card.is-on .mc-card__name { color: var(--white); }
+.mc-card.is-on .mc-card__meta { color: var(--accent); }
+.mc-card.is-on .mc-card__tick { background: var(--accent); border-color: var(--accent); }
+
+/* porovnávacia tabuľka */
+.mc-table-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line-strong); background: var(--panel); }
+.mc-table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+.mc-table th, .mc-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mc-table thead th { background: #0d0d0f; border-bottom: 1px solid var(--line-strong); }
+.mc-table thead th + th { border-left: 1px solid var(--line); }
+.mc-th__type { display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.mc-th__name { display: block; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.mc-table tbody th { width: 220px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.mc-table tbody td + td, .mc-table tbody th + td { border-left: 1px solid var(--line); }
+.mc-val { display: block; font-family: var(--font-mono); font-size: 1.5rem; font-weight: 500; line-height: 1.1; color: var(--white); font-variant-numeric: tabular-nums; }
+.mc-val small { margin-left: 6px; font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+.mc-track { display: block; height: 3px; margin-top: 10px; background: #232327; }
+.mc-track i { display: block; height: 100%; background: #8a8a90; }
+.mc-table td.is-best .mc-val { color: var(--accent); }
+.mc-table td.is-best .mc-track i { background: var(--accent); }
+.mc-table td.is-best { box-shadow: inset 3px 0 0 var(--accent); }
+.mc-actions th, .mc-actions td { border-bottom: 0; padding-top: 18px; padding-bottom: 18px; background: #0d0d0f; }
+.mc-use { width: 100%; padding: 12px 16px; }
+
+.mc-note { margin-top: 14px; font-size: 0.78rem; color: #6a6a72; }
+
+@media (max-width: 560px) {
+  .mc-main { padding-top: 28px; }
+  .mc-table th, .mc-table td { padding: 12px 12px; }
+  .mc-table tbody th { width: 140px; white-space: normal; }
+  .mc-val { font-size: 1.25rem; }
+}
